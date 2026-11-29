@@ -58,6 +58,8 @@ def save_limits(data: dict) -> None:
         old = json.loads(path.read_text())
     except (OSError, ValueError):
         old = {}
+    if not isinstance(old, dict):
+        old = {}
     now = int(time.time())
     new = dict(old)
     current = False  # did this session report anything at least as new as what's saved?
